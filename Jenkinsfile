@@ -11,12 +11,12 @@ pipeline {
                   image: alpine:3.23
                   command:
                     - cat
-                tty: true
-                - name: node-tools
+                  tty: true
+                - name: node-tool
                   image: node:24 
                   command:
                     - cat
-                tty: true
+                  tty: true
             '''
 
         }
@@ -38,7 +38,7 @@ pipeline {
         }
         stage("Tercer paso"){
             steps{
-                containner('node-tools'){
+                containner('node-tool'){
                     sh 'node -v'
                 }               
                 
