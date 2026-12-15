@@ -23,7 +23,7 @@ pipeline {
         }
         stage("Tercer paso"){
             steps{
-                containner("node-tool"){
+                container("node-tool"){
                     sh 'node -v'
                 }               
                 
