@@ -2,16 +2,19 @@ pipeline {
 
     agent  {
         kubernetes {
+            defaultContainer 'node-tool'
             yamlFile 'agent-node.yaml'
 
         }
     }
 
     stages  {
-        stage("Primer paso"){
+        stage("CI - Activacion de pnpm"){
             steps{
-                sh 'echo "saludos desde el terminal en mi primer stage de jenkis"'
-                sh 'echo "saludos otra vez desde el terminal en mi primer stage de jenkis"'
+
+                sh 'corepack enable'
+                sh 'node  --version'
+                sh 'pnpm  --version'
 
             }
         }

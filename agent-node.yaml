@@ -9,20 +9,20 @@ spec:
         tty: true
         resources:
           requests:
-            memory: "64Mi"
-            cpu: "250m"
-          limits:
+            cpu: "100m"
             memory: "128Mi"
-            cpu: "500m" 
+          limits:
+            cpu: "1000m"
+            memory: "5120Mi"
       - name: node-tool
-        image: node:24 
+        image: node:24
         command:
           - cat
         tty: true
         resources:
           requests:
-            memory: "64Mi"
-            cpu: "250m"
-          limits:
+            cpu: "100m"
             memory: "128Mi"
-            cpu: "500m" 
+          limits:
+            cpu: "1000m"
+            memory: "5120Mi"
