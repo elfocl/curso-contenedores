@@ -21,14 +21,24 @@ pipeline {
         stage("CI - Instalacion de dependencias"){
             steps{
                 sh 'pnpm install --frozen-lockfile'
-                sh 'echo "oks"'
+                
             }
         }
-        stage("Tercer paso"){
+        stage("CI - Linting del proyecto"){
             steps{
-                container("node-tool"){
-                    sh 'node -v'
-                }               
+                sh 'pnpm lint'
+               
+            }
+        }
+        stage("CI - Testeo del proyecto"){
+            steps{                
+                sh 'pnpm test'
+                
+            }
+        }
+        stage("CI - Construccion del proyecto"){
+            steps{
+                sh 'pnpm build'
                 
             }
         }
