@@ -18,10 +18,10 @@ pipeline {
 
             }
         }
-        stage("Segundo paso"){
+        stage("CI - Instalacion de dependencias"){
             steps{
-                sh 'echo "saludos desde el terminal en mi segundo stage de jenkis."'
-                sh 'echo "saludos otra vez desde el terminal en mi segundo stage de jenkis."'
+                sh 'pnpm install --frozen-lockfile'
+                sh 'echo "oks"'
             }
         }
         stage("Tercer paso"){
