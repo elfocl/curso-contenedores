@@ -42,10 +42,10 @@ spec:
           - name: regcred-sh
             mountPath: /docker-config/dockerhub
             readOnly: true
-volumenes:
-  - name: regcred-sh
-    secret:
-      secretName: regcred-sh
-      items:
-        - key: .dockerconfigjson
-          path: config.json
+    volumenes:
+      - name: regcred-sh
+        secret:
+          secretName: regcred-sh
+          items:
+            - key: .dockerconfigjson
+              path: config.json
