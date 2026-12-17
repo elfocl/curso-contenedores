@@ -42,6 +42,22 @@ pipeline {
                 
             }
         }
+        stage("CI - Construccion de imagenes y delivery"){
+            steps{
+                    container("buildkit"){
+                        sh 'buildctl-daemonless.sh -v'
+                        sh '''
+                        EXPORT DOCKER_CONFIG=/docker-config/dockerhub
+                        
+                        buildctl-daemonless.sh build \
+                            --frontend dockerfile.v0 \
+                            --local context=. \
+                            --local dockerfile=. \
+                            --output type=image,"name=mpavez1975/curso-contenedores:latest",push=true
+                        '''
+                    }
+            }
+        }
     }
 
 }
